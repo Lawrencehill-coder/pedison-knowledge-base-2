@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedison USA | Client Knowledge Base</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Georgia', serif; background: #fff; color: #1a1a1a; line-height: 1.75; }
+  a { color: #1F4E79; }
+
+  /* NAV */
+  .nav { background: #1F4E79; padding: 14px 40px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+  .nav-logo { color: #fff; font-size: 20px; font-weight: bold; letter-spacing: 1px; font-family: Arial, sans-serif; }
+  .nav-tagline { color: #D9E2F3; font-size: 12px; font-family: Arial, sans-serif; }
+
+  /* HERO */
+  .hero { background: linear-gradient(135deg, #1F4E79 0%, #2E6DA4 100%); color: #fff; padding: 70px 40px 60px; text-align: center; }
+  .hero-eyebrow { font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: #D9E2F3; margin-bottom: 16px; font-family: Arial, sans-serif; }
+  .hero h1 { font-size: 38px; font-weight: normal; margin-bottom: 16px; line-height: 1.3; }
+  .hero h1 strong { font-weight: bold; }
+  .hero-sub { font-size: 16px; color: #D9E2F3; max-width: 620px; margin: 0 auto 28px; font-family: Arial, sans-serif; }
+  .hero-divider { width: 60px; height: 3px; background: #EE0000; margin: 0 auto; }
+
+  /* VO BUTTON */
+  .vo-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.4);
+    color: #fff; padding: 10px 20px; border-radius: 4px; cursor: pointer;
+    font-family: Arial, sans-serif; font-size: 13px; margin-top: 22px;
+    transition: background 0.2s;
+  }
+  .vo-btn:hover { background: rgba(255,255,255,0.25); }
+  .vo-btn.dark {
+    background: #1F4E79; border: 1px solid #1F4E79; color: #fff; margin-top: 18px;
+  }
+  .vo-btn.dark:hover { background: #163d60; }
+  .vo-btn.playing { background: #EE0000; border-color: #EE0000; }
+  .vo-icon { font-size: 16px; }
+
+  /* STATUS BAR */
+  #vo-status { display: none; position: fixed; bottom: 0; left: 0; right: 0;
+    background: #1F4E79; color: #fff; font-family: Arial, sans-serif; font-size: 13px;
+    padding: 10px 24px; z-index: 200; align-items: center; gap: 16px; }
+  #vo-status.active { display: flex; }
+  #vo-progress-bar { flex: 1; height: 4px; background: rgba(255,255,255,0.3); border-radius: 2px; }
+  #vo-progress-fill { height: 100%; background: #EE0000; border-radius: 2px; width: 0%; transition: width 0.3s; }
+  #vo-stop-btn { cursor: pointer; background: rgba(255,255,255,0.2); border: none; color: #fff; padding: 4px 12px; border-radius: 3px; font-size: 12px; }
+
+  /* CONTENT */
+  .container { max-width: 860px; margin: 0 auto; padding: 0 30px; }
+
+  /* NOTICE BOX */
+  .notice { background: #FFF8E1; border-left: 4px solid #F5A623; padding: 18px 22px; margin: 36px 0; border-radius: 2px; font-family: Arial, sans-serif; font-size: 14px; }
+  .notice strong { display: block; margin-bottom: 6px; color: #1F4E79; font-size: 15px; }
+
+  /* SECTION HEADER */
+  .section-block { padding: 50px 0 20px; border-top: 2px solid #D9E2F3; margin-top: 40px; }
+  .section-block:first-of-type { border-top: none; margin-top: 0; }
+  .section-number { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: #EE0000; font-family: Arial, sans-serif; margin-bottom: 8px; }
+  .section-title { font-size: 28px; color: #1F4E79; margin-bottom: 6px; }
+  .section-subtitle { font-size: 15px; color: #555; font-family: Arial, sans-serif; margin-bottom: 24px; }
+  .section-body p { margin-bottom: 16px; font-size: 16px; }
+
+  /* TABLE */
+  .inc-exc { width: 100%; border-collapse: collapse; margin: 24px 0; font-family: Arial, sans-serif; font-size: 14px; }
+  .inc-exc th { background: #1F4E79; color: #fff; padding: 10px 14px; text-align: left; }
+  .inc-exc td { padding: 10px 14px; border-bottom: 1px solid #e5e5e5; vertical-align: top; }
+  .inc-exc tr:nth-child(even) td { background: #f5f8fc; }
+  .inc-exc td:first-child { color: #1F4E79; font-weight: bold; width: 48%; }
+
+  /* STEPS */
+  .steps { margin: 24px 0; }
+  .step { display: flex; gap: 16px; margin-bottom: 18px; }
+  .step-num { background: #1F4E79; color: #fff; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: Arial, sans-serif; font-size: 13px; font-weight: bold; flex-shrink: 0; margin-top: 2px; }
+  .step-content strong { display: block; color: #1F4E79; margin-bottom: 4px; font-family: Arial, sans-serif; }
+  .step-content p { font-size: 15px; color: #444; }
+
+  /* INDEPENDENCE NOTICE */
+  .independence { background: #EEF2FA; border: 1px solid #BFD0EA; padding: 18px 22px; border-radius: 4px; margin: 28px 0; font-family: Arial, sans-serif; font-size: 14px; color: #1F4E79; }
+  .independence strong { display: block; margin-bottom: 6px; font-size: 15px; }
+
+  /* TIMELINE */
+  .timeline-pill { display: inline-block; background: #1F4E79; color: #fff; font-family: Arial, sans-serif; font-size: 13px; padding: 5px 14px; border-radius: 20px; margin-bottom: 20px; }
+
+  /* CLOSING */
+  .closing { background: #1F4E79; color: #fff; padding: 60px 40px; text-align: center; margin-top: 60px; }
+  .closing h2 { font-size: 28px; font-weight: normal; margin-bottom: 16px; }
+  .closing p { color: #D9E2F3; font-family: Arial, sans-serif; font-size: 15px; max-width: 580px; margin: 0 auto 10px; }
+  .closing .contact { margin-top: 28px; color: #fff; font-family: Arial, sans-serif; font-size: 14px; line-height: 2; }
+
+  /* FOOTER */
+  .footer { background: #111; color: #888; text-align: center; padding: 20px; font-family: Arial, sans-serif; font-size: 12px; }
+  .footer span { color: #EE0000; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div>
+    <div class="nav-logo">PEDISON USA CORPORATION</div>
+    <div class="nav-tagline">Private Capital &amp; Capital Formation | Dallas, Texas</div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Client Knowledge Base</div>
+  <h1>Understanding Our Services,<br><strong>How They Work, and What to Expect</strong></h1>
+  <p class="hero-sub">This document is required reading before engaging Pedison USA for any service. Please review each section carefully.</p>
+  <div class="hero-divider"></div>
+  <button class="vo-btn" onclick="playSection('intro')" id="btn-intro">
+    <span class="vo-icon">&#9654;</span> Listen to Introduction
+  </button>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+  <!-- IMPORTANT NOTICE -->
+  <div class="notice">
+    <strong>Important Notice to All Clients</strong>
+    Pedison USA Corporation offers three completely independent services. Engaging Pedison for one service does not guarantee, create, or imply any obligation for Pedison to provide any other service. Each service has its own agreement, its own fee structure, its own timeline, and its own outcome. Please review each section carefully before signing any agreement.
+  </div>
+
+  <!-- SERVICE 1: BRANDING -->
+  <div class="section-block" id="branding">
+    <div class="section-number">Service One</div>
+    <div class="section-title">Branding</div>
+    <div class="section-subtitle">Business Identity &amp; Brand Development</div>
+    <div class="timeline-pill">Timeline: 4 to 6 Weeks</div>
+    <button class="vo-btn dark" onclick="playSection('s1')" id="btn-s1">
+      <span class="vo-icon">&#9654;</span> Listen to Service 1 — Branding
+    </button>
+    <div class="section-body" style="margin-top:24px;">
+      <p>Branding is the process of creating a distinctive, professional, and legally defensible identity for your business. It is not a logo alone. It is the complete foundation of how your business presents itself to customers, investors, partners, lenders, and the capital markets.</p>
+      <p>A well-executed brand identity is one of the most durable and valuable assets a business can own. Most business owners underestimate how early in the funding process brand credibility becomes a determining factor. Investors evaluate the quality of a sponsor before they evaluate the quality of a deal.</p>
+    </div>
+
+    <table class="inc-exc">
+      <tr><th>What Is Included</th><th>What Is Not Included</th></tr>
+      <tr><td>Business name and logo search</td><td>USPTO trademark filing or registration</td></tr>
+      <tr><td>USPTO due diligence review</td><td>Legal opinion on trademark conflicts</td></tr>
+      <tr><td>Brand concept development</td><td>Website design or development</td></tr>
+      <tr><td>Logo and color system</td><td>Marketing campaigns or ad creative</td></tr>
+      <tr><td>Tagline development</td><td>Social media management</td></tr>
+      <tr><td>Brand applications (letterhead, cards, decks)</td><td>Capital formation or fundraising</td></tr>
+      <tr><td>Brand book and usage guidelines</td><td>Introductions to investors or lenders</td></tr>
+    </table>
+
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Discovery &amp; Research</strong><p>Name and logo search, USPTO due diligence, competitive landscape review.</p></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Brand Concept Development</strong><p>Visual identity concepts presented for client selection and feedback.</p></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Refinement &amp; Approval</strong><p>Selected concept refined to final approved brand direction.</p></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Brand Applications &amp; Delivery</strong><p>Letterhead, business cards, presentation templates, brand book delivered.</p></div></div>
+    </div>
+
+    <div class="independence">
+      <strong>Independence Notice — Service One</strong>
+      Completion of the Branding engagement does not guarantee, imply, or trigger any Capital Formation or Capital Raise engagement. The Branding fee is earned and non-refundable 72 hours after execution of the Consulting Services Agreement, regardless of any other service outcome.
+    </div>
+  </div>
+
+  <!-- SERVICE 2: STRUCTURING -->
+  <div class="section-block" id="structuring">
+    <div class="section-number">Service Two</div>
+    <div class="section-title">Structuring &amp; Capital Formation</div>
+    <div class="section-subtitle">Deal Structuring, Underwriting &amp; Lender Package Preparation</div>
+    <div class="timeline-pill">Timeline: 30 to 90 Days Depending on Deal Complexity</div>
+    <button class="vo-btn dark" onclick="playSection('s2')" id="btn-s2">
+      <span class="vo-icon">&#9654;</span> Listen to Service 2 — Structuring &amp; Capital Formation
+    </button>
+    <div class="section-body" style="margin-top:24px;">
+      <p>Structuring and Capital Formation is Pedison's advisory service covering the financial engineering of your transaction. This service exists to answer one question: is your deal fundable, and if so, on what terms and through what vehicle?</p>
+      <p>This service is governed by Pedison's own underwriting standards and fiduciary obligations to its investors. The outcome is determined entirely by the facts of the borrower, the collateral, and the deal — not by the engagement fee paid.</p>
+    </div>
+
+    <table class="inc-exc">
+      <tr><th>What Is Included</th><th>What Is Not Included</th></tr>
+      <tr><td>Deal structuring and capital stack design</td><td>Guarantee of funding approval</td></tr>
+      <tr><td>Underwriting and debt qualification analysis</td><td>Legal representation</td></tr>
+      <tr><td>Bridge loan feasibility assessment</td><td>Accounting or tax advisory</td></tr>
+      <tr><td>SBA pathway assessment</td><td>Business brokerage services</td></tr>
+      <tr><td>Lender package preparation</td><td>Title, escrow, or closing services</td></tr>
+      <tr><td>Collateral and revenue verification</td><td>Capital Raise or investor introductions</td></tr>
+      <tr><td>Written deal assessment and recommendation</td><td>Guarantee of any specific outcome</td></tr>
+    </table>
+
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Document Collection</strong><p>Financial statements, tax returns, debt schedules, personal financial statements, and collateral documentation gathered.</p></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Underwriting Analysis</strong><p>Revenue verification, debt service coverage, collateral valuation, borrower credit and capacity review.</p></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Capital Stack Design</strong><p>Recommended deal structure, loan-to-value, equity requirements, and financing vehicle identified.</p></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Lender Package</strong><p>Executive summary, deal overview, and supporting documentation prepared for lender presentation.</p></div></div>
+    </div>
+
+    <div class="independence">
+      <strong>Independence Notice — Service Two</strong>
+      Completion of the Structuring and Capital Formation engagement does not guarantee funding or a Capital Raise. Results are determined by the facts of the borrower and the deal. A negative underwriting outcome is not a breach of the engagement — it is the engagement performing its function.
+    </div>
+  </div>
+
+  <!-- SERVICE 3: CAPITAL RAISE -->
+  <div class="section-block" id="capitalraise">
+    <div class="section-number">Service Three</div>
+    <div class="section-title">Capital Raise</div>
+    <div class="section-subtitle">Reg D 506(c) Investor Outreach via Allion Fund 1 LP</div>
+    <div class="timeline-pill">Timeline: 6 Months Minimum</div>
+    <button class="vo-btn dark" onclick="playSection('s3')" id="btn-s3">
+      <span class="vo-icon">&#9654;</span> Listen to Service 3 — Capital Raise
+    </button>
+    <div class="section-body" style="margin-top:24px;">
+      <p>The Capital Raise is Pedison's most regulated and complex service. It involves the active solicitation of accredited investors under Regulation D, Rule 506(c) of the Securities Act of 1933, through Allion Fund 1 LP, Pedison's registered real estate debt fund.</p>
+      <p>This service is completely separate from Branding and Structuring for regulatory reasons. It cannot be tied to or conditioned on either of those services. No client should be told or allowed to believe that paying a branding or structuring fee guarantees access to Pedison's capital raise activities or investor network.</p>
+    </div>
+
+    <table class="inc-exc">
+      <tr><th>What Is Included</th><th>What Is Not Included</th></tr>
+      <tr><td>Reg D 506(c) investor solicitation</td><td>Guarantee of capital raised</td></tr>
+      <tr><td>Allion Fund 1 LP investment vehicle access</td><td>Branding or deal structuring</td></tr>
+      <tr><td>Accredited investor verification process</td><td>Legal or securities counsel</td></tr>
+      <tr><td>Investor outreach and presentation</td><td>Closing or escrow services</td></tr>
+      <tr><td>Capital deployment coordination</td><td>Guaranteed timeline for funding</td></tr>
+    </table>
+
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Qualification Review</strong><p>Deal must pass Pedison's underwriting standards and be approved for the capital raise process independently.</p></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Investor Outreach</strong><p>Accredited investors solicited through Allion Fund 1 LP under Reg D 506(c) compliance framework.</p></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Investor Verification</strong><p>All investors verified as accredited per SEC requirements before capital commitment.</p></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Capital Deployment</strong><p>Committed capital deployed per the approved deal structure and fund operating agreement.</p></div></div>
+    </div>
+
+    <div class="independence">
+      <strong>Independence Notice — Service Three</strong>
+      The Capital Raise is governed by federal securities regulations. It cannot be promised, implied, or offered as a benefit of any other engagement. The six-month minimum timeline reflects the legal and operational requirements of a compliant Reg D capital raise — it is not negotiable based on a client's closing deadline.
+    </div>
+  </div>
+
+</div><!-- end container -->
+
+<!-- CLOSING -->
+<div class="closing" id="closing">
+  <button class="vo-btn" onclick="playSection('closing')" id="btn-closing" style="margin-bottom:30px;">
+    <span class="vo-icon">&#9654;</span> Listen to Closing
+  </button>
+  <h2>Thank You for Choosing Pedison USA</h2>
+  <p>We look forward to serving you with the highest standard of professional advisory and capital formation services.</p>
+  <p>If you have any questions about the information in this document, please contact us before signing any agreement.</p>
+  <div class="contact">
+    <strong>Pedison USA Corporation</strong><br>
+    Gateway Tower | 8111 LBJ Freeway, Suite 110 | Dallas, Texas 75251<br>
+    214.710.1233 Ext. 115 | lawrencehill@pedisonusa.com | pedisonusa.com
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <span>PEDISON USA CORPORATION</span> &nbsp;|&nbsp; Confidential Client Document &nbsp;|&nbsp; &copy; 2026 Pedison USA. All rights reserved.
+</div>
+
+<!-- STATUS BAR -->
+<div id="vo-status">
+  <span id="vo-status-label">Playing...</span>
+  <div id="vo-progress-bar"><div id="vo-progress-fill"></div></div>
+  <button id="vo-stop-btn" onclick="stopAll()">&#9632; Stop</button>
+</div>
+
+<script>
+const SCRIPTS = {
+  intro: [
+    "Welcome to the Pedison USA Corporation Client Knowledge Base.",
+    "This document covers everything you need to understand before engaging our services.",
+    "Please read and listen carefully, as the information presented here governs your engagement with Pedison USA.",
+    "Pedison USA offers three completely independent services.",
+    "Service One is Branding.",
+    "Service Two is Structuring and Capital Formation.",
+    "Service Three is the Capital Raise.",
+    "These three services are independent of each other.",
+    "Engaging Pedison for one service does not guarantee, create, or imply any obligation for Pedison to provide any other service.",
+    "Each service has its own agreement, its own fee structure, its own timeline, and its own outcome.",
+    "Please review each section carefully before signing any agreement.",
+    "The issues that most commonly create frustration in a professional advisory relationship are the ones that were not clarified at the start."
+  ],
+  s1: [
+    "Service One. Branding.",
+    "Branding is the process of creating a distinctive, professional, and legally defensible identity for your business.",
+    "It is not a logo alone.",
+    "It is the complete foundation of how your business presents itself to customers, investors, partners, lenders, and the capital markets.",
+    "A well-executed brand identity is one of the most durable and valuable assets a business can own.",
+    "Most business owners underestimate how early in the funding process brand credibility becomes a determining factor.",
+    "Investors evaluate the quality of a sponsor before they evaluate the quality of a deal.",
+    "A business that enters a capital conversation without a professional brand identity signals that it is not ready for institutional capital.",
+    "The Branding engagement takes four to six weeks from agreement execution to final delivery.",
+    "It includes a business name and logo search, USPTO due diligence, brand concept development, logo and color system, tagline development, brand applications, and a complete brand book.",
+    "It does not include trademark filing, legal opinion, website development, marketing campaigns, or any capital formation activity.",
+    "Completion of the Branding engagement does not guarantee, imply, or trigger any Capital Formation or Capital Raise engagement.",
+    "The Branding fee is earned and non-refundable seventy-two hours after execution of the Consulting Services Agreement, regardless of any other service outcome."
+  ],
+  s2: [
+    "Service Two. Structuring and Capital Formation.",
+    "This service exists to answer one question: is your deal fundable, and if so, on what terms and through what vehicle?",
+    "Structuring and Capital Formation covers deal structure design, underwriting, debt qualification, bridge loan analysis, SBA pathway assessment, and lender package preparation.",
+    "This service is governed entirely by Pedison's underwriting standards and fiduciary obligations to its investors.",
+    "The outcome is determined by the facts of the borrower, the collateral, and the deal — not by the engagement fee paid.",
+    "A negative underwriting outcome is not a failure of the engagement. It is the engagement performing its function correctly.",
+    "Pedison has an obligation to its investors to deploy capital responsibly. That obligation takes precedence over any client's timeline or expectations.",
+    "Completion of this service does not guarantee funding.",
+    "It does not guarantee a Capital Raise.",
+    "And it does not create any obligation for Pedison to present your deal to investors."
+  ],
+  s3: [
+    "Service Three. The Capital Raise.",
+    "The Capital Raise is Pedison's most regulated and complex service.",
+    "It involves the active solicitation of accredited investors under Regulation D, Rule 506(c) of the Securities Act of 1933, through Allion Fund 1 LP.",
+    "This service is completely separate from Branding and Structuring for regulatory reasons.",
+    "It cannot be tied to or conditioned on either of those services.",
+    "No client should be told or allowed to believe that paying a branding or structuring fee guarantees access to Pedison's capital raise activities or investor network.",
+    "The minimum timeline for a compliant Reg D capital raise is six months.",
+    "That timeline is not negotiable based on a client's closing deadline.",
+    "If a client has a hard deadline that cannot accommodate a six-month raise timeline, the Capital Raise is not the right instrument for that transaction.",
+    "All investors must be verified as accredited under SEC requirements before any capital is committed.",
+    "This is not a procedural courtesy. It is a federal legal requirement."
+  ],
+  closing: [
+    "This concludes the Pedison USA Client Knowledge Base.",
+    "You have now been introduced to all three of our independent services: Branding, Structuring and Capital Formation, and the Capital Raise.",
+    "We want every client to enter an engagement with Pedison fully informed.",
+    "Informed clients make better decisions. Better decisions lead to better outcomes for everyone.",
+    "If anything in this document raises a question, please bring it to us before signing any agreement — not after.",
+    "We look forward to serving you.",
+    "Pedison USA Corporation. Gateway Tower. 8111 LBJ Freeway, Suite 110. Dallas, Texas 75251."
+  ]
+};
+
+let currentAudio = null;
+let currentBtn = null;
+let currentSection = null;
+
+async function playSection(sectionKey) {
+  // Stop anything playing
+  stopAll();
+
+  const btn = document.getElementById('btn-' + sectionKey);
+  const sentences = SCRIPTS[sectionKey];
+  const fullText = sentences.join(' ');
+
+  btn.innerHTML = '<span class="vo-icon">&#9654;</span> Loading...';
+  btn.classList.add('playing');
+  currentBtn = btn;
+  currentSection = sectionKey;
+
+  // Show status bar
+  const status = document.getElementById('vo-status');
+  const label = document.getElementById('vo-status-label');
+  const fill = document.getElementById('vo-progress-fill');
+  status.classList.add('active');
+  label.textContent = 'Generating audio...';
+  fill.style.width = '0%';
+
+  try {
+    const response = await fetch('/.netlify/functions/tts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: fullText })
+    });
+
+    if (!response.ok) {
+      const err = await response.text();
+      throw new Error(err);
+    }
+
+    const audioBlob = await response.blob();
+    const audioUrl = URL.createObjectURL(audioBlob);
+    const audio = new Audio(audioUrl);
+    currentAudio = audio;
+
+    btn.innerHTML = '<span class="vo-icon">&#9646;&#9646;</span> Playing...';
+    label.textContent = 'Playing: ' + sectionKey.toUpperCase();
+
+    audio.addEventListener('timeupdate', () => {
+      if (audio.duration) {
+        fill.style.width = Math.round((audio.currentTime / audio.duration) * 100) + '%';
+      }
+    });
+
+    audio.addEventListener('ended', () => {
+      resetBtn(btn, sectionKey);
+      status.classList.remove('active');
+      currentAudio = null;
+    });
+
+    audio.play();
+
+  } catch (e) {
+    console.error('TTS error:', e);
+    resetBtn(btn, sectionKey);
+    status.classList.remove('active');
+    alert('Audio error: ' + e.message);
+  }
+}
+
+function stopAll() {
+  if (currentAudio) {
+    currentAudio.pause();
+    currentAudio = null;
+  }
+  if (currentBtn && currentSection) {
+    resetBtn(currentBtn, currentSection);
+  }
+  document.getElementById('vo-status').classList.remove('active');
+}
+
+function resetBtn(btn, key) {
+  btn.classList.remove('playing');
+  const labels = {
+    intro: 'Listen to Introduction',
+    s1: 'Listen to Service 1 — Branding',
+    s2: 'Listen to Service 2 — Structuring & Capital Formation',
+    s3: 'Listen to Service 3 — Capital Raise',
+    closing: 'Listen to Closing'
+  };
+  btn.innerHTML = '<span class="vo-icon">&#9654;</span> ' + (labels[key] || 'Play');
+}
+</script>
+
+</body>
+</html>
